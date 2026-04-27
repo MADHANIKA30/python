@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberGuard AI — Cybersecurity Awareness Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ── SIDEBAR ─────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">CyberGuard</div>
+      <div class="brand-sub">AI Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a class="nav-link active" href="#" onclick="showSection('home', this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </a>
+    <a class="nav-link" href="#" onclick="showSection('education', this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Cyber Education
+    </a>
+    <a class="nav-link" href="#" onclick="showSection('simulation', this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Attack Simulation
+    </a>
+    <a class="nav-link" href="#" onclick="showSection('chatbot', this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      AI Chatbot
+    </a>
+
+    <div class="nav-section-label" style="margin-top:1.5rem">INTEL</div>
+    <a class="nav-link" href="#" onclick="showSection('threats', this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Threat Feed
+    </a>
+  </nav>
+
+  <div class="sidebar-status">
+    <div class="status-indicator">
+      <span class="status-dot pulse"></span>
+      <span>AI Engine Active</span>
+    </div>
+    <div class="status-ver">v2.4.1 — Academic Build</div>
+  </div>
+</aside>
+
+<!-- ── MAIN CONTENT ────────────────────────────────── -->
+<main class="main-content" id="main">
+
+  <!-- ── TOPBAR ── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="breadcrumb" id="breadcrumb">Overview</div>
+    </div>
+    <div class="topbar-right">
+      <div class="threat-level" id="threat-level-badge">
+        <span class="tl-dot"></span>
+        <span id="tl-text">Threat Level: LOW</span>
+      </div>
+      <div class="topbar-time" id="topbar-time"></div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       SECTION: HOME / OVERVIEW
+  ════════════════════════════════════ -->
+  <section class="section active" id="section-home">
+    <div class="section-header">
+      <h1 class="section-title">Security Overview</h1>
+      <p class="section-sub">Real-time cybersecurity awareness dashboard — Educational AI System</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card" style="--delay:0s">
+        <div class="stat-icon danger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7v5c0 5.25 3.75 10.15 9 11.25C16.25 22.15 20 17.25 20 12V7L12 2z"/></svg>
+        </div>
+        <div class="stat-value" id="stat-threats">—</div>
+        <div class="stat-label">Threats Blocked</div>
+        <div class="stat-delta up">+12 today</div>
+      </div>
+      <div class="stat-card" style="--delay:0.1s">
+        <div class="stat-icon warning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="stat-value" id="stat-phishing">—</div>
+        <div class="stat-label">Phishing Caught</div>
+        <div class="stat-delta up">+5 this week</div>
+      </div>
+      <div class="stat-card" style="--delay:0.2s">
+        <div class="stat-icon info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        </div>
+        <div class="stat-value" id="stat-alerts">—</div>
+        <div class="stat-label">Active Alerts</div>
+        <div class="stat-delta neutral">Monitoring</div>
+      </div>
+      <div class="stat-card" style="--delay:0.3s">
+        <div class="stat-icon success">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stat-value" id="stat-safety">—<span style="font-size:1rem">%</span></div>
+        <div class="stat-label">Safety Score</div>
+        <div class="stat-delta up">Good standing</div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h2 class="block-title">Quick Actions</h2>
+      <div class="qa-grid">
+        <button class="qa-btn" onclick="showSection('simulation', document.querySelector('[onclick*=simulation]'))">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          Run Attack Simulation
+        </button>
+        <button class="qa-btn" onclick="showSection('chatbot', document.querySelector('[onclick*=chatbot]'))">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask AI Chatbot
+        </button>
+        <button class="qa-btn" onclick="showSection('education', document.querySelector('[onclick*=education]'))">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Learn Cyber Attacks
+        </button>
+        <button class="qa-btn" onclick="showSection('threats', document.querySelector('[onclick*=threats]'))">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Live Threat Feed
+        </button>
+      </div>
+    </div>
+
+    <!-- Activity Chart -->
+    <div class="chart-container">
+      <h2 class="block-title">Weekly Threat Activity</h2>
+      <div class="chart-wrap">
+        <canvas id="threatChart"></canvas>
+      </div>
+    </div>
+
+    <!-- AI Concepts Panel -->
+    <div class="ai-concepts-panel">
+      <h2 class="block-title">AI Concepts Used in This System</h2>
+      <div class="ai-concepts-grid">
+        <div class="ai-concept-card">
+          <div class="ac-num">01</div>
+          <div class="ac-title">NLP Tokenization</div>
+          <div class="ac-desc">The chatbot breaks your text into tokens (words), enabling it to understand and process natural language queries.</div>
+        </div>
+        <div class="ai-concept-card">
+          <div class="ac-num">02</div>
+          <div class="ac-title">Intent Matching</div>
+          <div class="ac-desc">Scores user input against knowledge base keywords to identify the most relevant cybersecurity topic being asked about.</div>
+        </div>
+        <div class="ai-concept-card">
+          <div class="ac-num">03</div>
+          <div class="ac-title">Decision-Based Logic</div>
+          <div class="ac-desc">The simulation engine uses a rule-based decision tree to classify threat severity and generate contextual alerts.</div>
+        </div>
+        <div class="ai-concept-card">
+          <div class="ac-num">04</div>
+          <div class="ac-title">Expert System</div>
+          <div class="ac-desc">Recommendation engine maps domain knowledge (cybersecurity best practices) to user situations — like early AI medical diagnosis systems.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       SECTION: CYBER EDUCATION
+  ════════════════════════════════════ -->
+  <section class="section" id="section-education">
+    <div class="section-header">
+      <h1 class="section-title">Cyber Attack Education</h1>
+      <p class="section-sub">Learn about common attack vectors and how to defend against them</p>
+    </div>
+
+    <div class="edu-grid">
+      <!-- Phishing Card -->
+      <div class="edu-card" data-attack="phishing">
+        <div class="edu-card-header">
+          <div class="edu-icon phishing">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="edu-tag high">HIGH RISK</div>
+            <h3 class="edu-title">Phishing</h3>
+          </div>
+        </div>
+        <p class="edu-desc">Social engineering attack using fake emails/messages to steal credentials, money, or sensitive data by impersonating trusted entities.</p>
+        <div class="edu-expandable">
+          <div class="edu-scenario">
+            <div class="edu-scenario-label">Example Scenario</div>
+            <p>You receive an email from "security@paypa1.com" saying your account is suspended. You click the link and enter your credentials — which are now stolen.</p>
+          </div>
+          <div class="edu-prevention">
+            <div class="edu-prevention-label">Prevention Tips</div>
+            <ul>
+              <li>Check sender's actual email domain carefully</li>
+              <li>Hover over links before clicking</li>
+              <li>Never enter credentials via email links</li>
+              <li>Enable anti-phishing in your email client</li>
+            </ul>
+          </div>
+        </div>
+        <button class="edu-expand-btn" onclick="toggleExpand(this)">Learn More ↓</button>
+      </div>
+
+      <!-- Malware Card -->
+      <div class="edu-card" data-attack="malware">
+        <div class="edu-card-header">
+          <div class="edu-icon malware">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <div>
+            <div class="edu-tag high">HIGH RISK</div>
+            <h3 class="edu-title">Malware</h3>
+          </div>
+        </div>
+        <p class="edu-desc">Malicious software including viruses, trojans, worms, and spyware designed to damage systems, steal data, or gain unauthorized access.</p>
+        <div class="edu-expandable">
+          <div class="edu-scenario">
+            <div class="edu-scenario-label">Example Scenario</div>
+            <p>You download a "free" software cracker. It installs a keylogger in the background that silently records every keystroke — including passwords and credit card numbers.</p>
+          </div>
+          <div class="edu-prevention">
+            <div class="edu-prevention-label">Prevention Tips</div>
+            <ul>
+              <li>Use updated, reputable antivirus software</li>
+              <li>Only download from official sources</li>
+              <li>Scan all downloads before opening</li>
+              <li>Keep OS and software fully patched</li>
+            </ul>
+          </div>
+        </div>
+        <button class="edu-expand-btn" onclick="toggleExpand(this)">Learn More ↓</button>
+      </div>
+
+      <!-- Ransomware Card -->
+      <div class="edu-card" data-attack="ransomware">
+        <div class="edu-card-header">
+          <div class="edu-icon ransomware">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <div class="edu-tag critical">CRITICAL</div>
+            <h3 class="edu-title">Ransomware</h3>
+          </div>
+        </div>
+        <p class="edu-desc">Encrypts all your files and demands cryptocurrency payment for the decryption key. Even payment doesn't guarantee file recovery.</p>
+        <div class="edu-expandable">
+          <div class="edu-scenario">
+            <div class="edu-scenario-label">Example Scenario</div>
+            <p>A hospital employee opens an email attachment. Within minutes, all patient records are encrypted. A ransom note demands $5 million in Bitcoin within 72 hours or files are permanently deleted.</p>
+          </div>
+          <div class="edu-prevention">
+            <div class="edu-prevention-label">Prevention Tips</div>
+            <ul>
+              <li>Maintain regular offline backups (3-2-1 rule)</li>
+              <li>Never open unexpected email attachments</li>
+              <li>Keep OS patched — ransomware exploits vulnerabilities</li>
+              <li>Use network segmentation in organizations</li>
+            </ul>
+          </div>
+        </div>
+        <button class="edu-expand-btn" onclick="toggleExpand(this)">Learn More ↓</button>
+      </div>
+
+      <!-- Password Attacks Card -->
+      <div class="edu-card" data-attack="password">
+        <div class="edu-card-header">
+          <div class="edu-icon password">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="edu-tag medium">MEDIUM RISK</div>
+            <h3 class="edu-title">Password Attacks</h3>
+          </div>
+        </div>
+        <p class="edu-desc">Attackers use brute force, dictionary attacks, credential stuffing, or password spraying to gain unauthorized account access.</p>
+        <div class="edu-expandable">
+          <div class="edu-scenario">
+            <div class="edu-scenario-label">Example Scenario</div>
+            <p>Attacker uses a list of 10 billion leaked passwords from previous breaches and tries each on your email — this is called credential stuffing. If you reuse passwords, this works instantly.</p>
+          </div>
+          <div class="edu-prevention">
+            <div class="edu-prevention-label">Prevention Tips</div>
+            <ul>
+              <li>Use unique, strong passwords for every account</li>
+              <li>Enable 2FA as a critical second layer</li>
+              <li>Use a password manager to generate random passwords</li>
+              <li>Check haveibeenpwned.com for credential leaks</li>
+            </ul>
+          </div>
+        </div>
+        <button class="edu-expand-btn" onclick="toggleExpand(this)">Learn More ↓</button>
+      </div>
+
+      <!-- Social Engineering Card -->
+      <div class="edu-card" data-attack="social">
+        <div class="edu-card-header">
+          <div class="edu-icon social">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="edu-tag high">HIGH RISK</div>
+            <h3 class="edu-title">Social Engineering</h3>
+          </div>
+        </div>
+        <p class="edu-desc">Manipulates people psychologically rather than hacking technology. Exploits trust, authority, urgency, and fear to extract information.</p>
+        <div class="edu-expandable">
+          <div class="edu-scenario">
+            <div class="edu-scenario-label">Example Scenario</div>
+            <p>"Hi, this is Mike from IT support. We detected a problem with your account and need your password to fix it immediately before you lose access." — This is pretexting.</p>
+          </div>
+          <div class="edu-prevention">
+            <div class="edu-prevention-label">Prevention Tips</div>
+            <ul>
+              <li>Never share passwords — IT never needs them</li>
+              <li>Verify identity via a separate, known channel</li>
+              <li>Be suspicious of urgency-creating scenarios</li>
+              <li>Follow official security protocols strictly</li>
+            </ul>
+          </div>
+        </div>
+        <button class="edu-expand-btn" onclick="toggleExpand(this)">Learn More ↓</button>
+      </div>
+
+      <!-- DDoS Card -->
+      <div class="edu-card" data-attack="ddos">
+        <div class="edu-card-header">
+          <div class="edu-icon ddos">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <div class="edu-tag medium">MEDIUM RISK</div>
+            <h3 class="edu-title">DDoS Attack</h3>
+          </div>
+        </div>
+        <p class="edu-desc">Distributed Denial of Service floods a server with millions of requests from botnet-controlled machines, making it unavailable to real users.</p>
+        <div class="edu-expandable">
+          <div class="edu-scenario">
+            <div class="edu-scenario-label">Example Scenario</div>
+            <p>An e-commerce site is taken offline during Black Friday by a botnet of 500,000 infected computers flooding it with traffic. The business loses millions in revenue per hour.</p>
+          </div>
+          <div class="edu-prevention">
+            <div class="edu-prevention-label">Prevention Tips</div>
+            <ul>
+              <li>Use CDN with DDoS protection (Cloudflare)</li>
+              <li>Rate limiting and traffic filtering</li>
+              <li>Scalable cloud infrastructure</li>
+              <li>Incident response plan prepared in advance</li>
+            </ul>
+          </div>
+        </div>
+        <button class="edu-expand-btn" onclick="toggleExpand(this)">Learn More ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       SECTION: ATTACK SIMULATION
+  ════════════════════════════════════ -->
+  <section class="section" id="section-simulation">
+    <div class="section-header">
+      <h1 class="section-title">Attack Simulation Lab</h1>
+      <p class="section-sub">⚠️ Educational simulations only — no real attacks. All scenarios are fake and created for awareness training.</p>
+    </div>
+
+    <div class="sim-disclaimer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      SIMULATION MODE — All scenarios are completely fake and created for educational purposes only. No real data is accessed or compromised.
+    </div>
+
+    <div class="sim-buttons">
+      <button class="sim-btn phishing-btn" onclick="runSim('phishing')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Phishing Email
+      </button>
+      <button class="sim-btn login-btn" onclick="runSim('login_attack')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Brute Force Login
+      </button>
+      <button class="sim-btn ransom-btn" onclick="runSim('ransomware')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Ransomware Alert
+      </button>
+      <button class="sim-btn safe-btn" onclick="runSim('safe_email')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Safe Email Check
+      </button>
+    </div>
+
+    <div class="sim-output" id="sim-output">
+      <div class="sim-placeholder">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7v5c0 5.25 3.75 10.15 9 11.25C16.25 22.15 20 17.25 20 12V7L12 2z"/></svg>
+        <p>Select a simulation above to see an attack scenario</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       SECTION: AI CHATBOT
+  ════════════════════════════════════ -->
+  <section class="section" id="section-chatbot">
+    <div class="section-header">
+      <h1 class="section-title">AI Security Chatbot</h1>
+      <p class="section-sub">Powered by NLP tokenization and intent matching — ask anything about cybersecurity</p>
+    </div>
+
+    <div class="chatbot-layout">
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="chat-avatar">AI</div>
+          <div>
+            <div class="chat-name">CyberGuard AI</div>
+            <div class="chat-status"><span class="status-dot-sm pulse"></span> Online — NLP Engine Active</div>
+          </div>
+          <div class="chat-actions">
+            <button onclick="clearChat()" title="Clear chat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg bot">
+            <div class="msg-avatar">AI</div>
+            <div class="msg-bubble">
+              <p>Hello! I'm <strong>CyberGuard AI</strong>, your cybersecurity awareness assistant.</p>
+              <p style="margin-top:8px">I use <strong>NLP tokenization</strong> and <strong>intent matching</strong> to understand your questions. Ask me about:</p>
+              <div class="chat-suggestions">
+                <button onclick="quickAsk('What is phishing?')">What is phishing?</button>
+                <button onclick="quickAsk('How do I stay safe online?')">Stay safe online</button>
+                <button onclick="quickAsk('Explain ransomware')">Ransomware</button>
+                <button onclick="quickAsk('What is 2FA?')">Two-factor auth</button>
+                <button onclick="quickAsk('What is a VPN?')">VPN explained</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask about phishing, malware, passwords, VPNs..." onkeydown="if(event.key==='Enter')sendChatMessage()" />
+          <button class="chat-send-btn" onclick="sendChatMessage()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Info Panel -->
+      <div class="chat-info-panel">
+        <h3 class="info-panel-title">How the AI Works</h3>
+        <div class="ai-step">
+          <div class="ai-step-num">1</div>
+          <div>
+            <div class="ai-step-name">Tokenization</div>
+            <div class="ai-step-desc">Your message is split into individual words (tokens) and lowercased</div>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-num">2</div>
+          <div>
+            <div class="ai-step-name">Intent Scoring</div>
+            <div class="ai-step-desc">Each token is compared against knowledge base keywords with a scoring algorithm</div>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-num">3</div>
+          <div>
+            <div class="ai-step-name">Best Match</div>
+            <div class="ai-step-desc">The topic with the highest relevance score is selected as the intent</div>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-num">4</div>
+          <div>
+            <div class="ai-step-name">Response</div>
+            <div class="ai-step-desc">A relevant, expert response is generated from the knowledge base</div>
+          </div>
+        </div>
+
+        <div class="token-display" id="token-display" style="display:none">
+          <div class="token-title">Last Message Tokens:</div>
+          <div class="token-list" id="token-list"></div>
+          <div class="token-intent">Intent: <span id="token-intent">—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       SECTION: THREAT FEED
+  ════════════════════════════════════ -->
+  <section class="section" id="section-threats">
+    <div class="section-header">
+      <h1 class="section-title">Live Threat Intelligence Feed</h1>
+      <p class="section-sub">Simulated real-time threat monitoring for educational demonstration</p>
+    </div>
+    <div class="threat-feed" id="threat-feed"></div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
