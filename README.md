@@ -124,19 +124,6 @@ Response / Simulation Result
 - Python-based AI logic
 
 
-###  Run Application
-
-```bash
-python app.py
-```
-
-Open browser:
-
-```
-http://127.0.0.1:5000
-```
-
----
 
 #  Project Objectives
 
